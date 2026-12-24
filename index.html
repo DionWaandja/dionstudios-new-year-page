@@ -24,7 +24,7 @@ const CONFIG = {
         Full international format, digits only. No +, no spaces, no leading 0.
         Example for Namibia: "264811234567".
         Leave as "" and every "Claim a spot" button opens an email instead. */
-  WHATSAPP_NUMBER: "",
+  WHATSAPP_NUMBER: "264836793059",
 
   /* 2) YOUR EFT BANK DETAILS.
         Fill in all four values. Then the "How to pay" section on this page
@@ -261,7 +261,7 @@ const CONFIG = {
     border:1px solid var(--line-soft);font-weight:500;font-size:.96rem;min-height:50px;padding:13px 26px;
   }
   .btn-ghost:hover{border-color:var(--gold);background:rgba(240,181,82,.06)}
-  .a11y-focus:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+  .a11y-focus:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
   .under-cta{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
   .under-cta b{color:var(--gold-soft);font-weight:600}
 
@@ -765,7 +765,7 @@ const CONFIG = {
       f.y += f.vy * k;
       f.phase += 0.008 * k * f.sway;
       f.x += f.drift * 0.12 * k;
-      if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+      if (f.y > h + 8) { f.y = 8; f.x = Math.random() * w; }
       if (f.x > w + 8) f.x = -8;
     }
     draw();

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year business page — N$1,000 flat | DionStudios</title>
+<meta name="description" content="DionStudios builds one clean, fast, mobile-friendly page for your small business: home, services, contact and a WhatsApp button. N$1,000 flat. Only a few spots before 1 January.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="New Year business page — N$1,000 flat | DionStudios">
+<meta property="og:description" content="One clean, fast page for your small business. Home, services, contact and a WhatsApp button. N$1,000 flat. Only a few spots before 1 January.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dionstudios-new-year-page.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a09'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23f0b552'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ==========================================================================
+   FILL THESE IN — see README.md ("What you must fill in")
+   ========================================================================== */
+const CONFIG = {
+  /* 1) YOUR WHATSAPP NUMBER.
+        Full international format, digits only. No +, no spaces, no leading 0.
+        Example for Namibia: "264811234567".
+        Leave as "" and every "Claim a spot" button opens an email instead. */
+  WHATSAPP_NUMBER: "",
+
+  /* 2) YOUR EFT BANK DETAILS.
+        Fill in all four values. Then the "How to pay" section on this page
+        shows them to customers. Leave them empty and the page shows a
+        short "ask us for the details" note instead. */
+  BANK: {
+    BANK_NAME: "",
+    ACCOUNT_NAME: "",
+    ACCOUNT_NUMBER: "",
+    BRANCH: ""
+  }
+};
+</script>
+
+<style>
+  :root{
+    --bg:#0b0a09;
+    --bg-2:#12100e;
+    --card:#161311;
+    --line:rgba(240,181,82,.20);
+    --line-soft:rgba(255,255,255,.08);
+    --gold:#f0b552;
+    --gold-soft:#f7d394;
+    --text:#f4efe6;
+    --muted:#a79e90;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* Background glow */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:
+      radial-gradient(700px 420px at 50% -80px, rgba(240,181,82,.20), transparent 70%),
+      radial-gradient(500px 380px at 100% 35%, rgba(240,181,82,.06), transparent 70%),
+      radial-gradient(600px 420px at 0% 80%, rgba(240,181,82,.05), transparent 70%);
+  }
+  main,header,footer{position:relative;z-index:1}
+
+  /* Header */
+  .site-header{padding:22px 0}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{text-decoration:none;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap}
+  .brand span{color:var(--gold)}
+  .header-link{
+    text-decoration:none;color:var(--muted);font-size:.86rem;font-weight:500;
+    padding:8px 14px;border:1px solid var(--line-soft);border-radius:999px;
+    transition:border-color .2s,color .2s;
+  }
+  .header-link:hover{border-color:var(--gold);color:var(--text)}
+
+  /* Hero */
+  .hero{padding:44px 0 40px;text-align:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--gold-soft);
+    background:rgba(240,181,82,.08);
+    border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  h1{
+    margin:22px auto 18px;
+    max-width:820px;
+    font-size:clamp(2.05rem,7.4vw,4.05rem);
+    line-height:1.06;
+    letter-spacing:-.035em;
+    font-weight:700;
+  }
+  h1 em{font-style:normal;color:var(--gold);background:linear-gradient(180deg,#f9dba3,#f0b552 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:clamp(1rem,2.4vw,1.13rem)}
+  .lead strong{color:var(--text);font-weight:600}
+
+  /* Buttons */
+  .cta-row{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:inherit;font-weight:600;font-size:1.04rem;text-decoration:none;
+    border-radius:999px;padding:17px 34px;min-height:58px;min-width:min(100%,280px);
+    transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;
+    cursor:pointer;border:0;
+  }
+  .btn svg{flex:none}
+  .btn-primary{
+    color:#1b1409;
+    background:linear-gradient(180deg,#f7c873,#f0b552);
+    box-shadow:0 12px 34px -10px rgba(240,181,82,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(240,181,82,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{
+    color:var(--text);background:rgba(255,255,255,.03);
+    border:1px solid var(--line-soft);font-weight:500;font-size:.96rem;min-height:50px;padding:13px 26px;
+  }
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(240,181,82,.06)}
+  .a11y-focus:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+  .under-cta{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
+  .under-cta b{color:var(--gold-soft);font-weight:600}
+
+  /* Sections */
+  section{padding:34px 0}
+  .section-head{text-align:center;margin-bottom:26px}
+  .kicker{font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  h2{font-size:clamp(1.55rem,4.4vw,2.3rem);line-height:1.15;letter-spacing:-.025em;margin:0;font-weight:700}
+  .section-sub{color:var(--muted);max-width:520px;margin:10px auto 0}
+
+  /* Offer card */
+  .offer{
+    background:
+      radial-gradient(520px 220px at 50% 0%, rgba(240,181,82,.13), transparent 70%),
+      linear-gradient(180deg,var(--card),var(--bg-2));
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:28px 22px 24px;
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.9);
+  }
+  .price-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:10px;text-align:center;margin-bottom:6px}
+  .price{font-size:clamp(2.6rem,10vw,3.8rem);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--gold)}
+  .price-note{color:var(--muted);font-size:.98rem}
+  .spots{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    color:var(--gold-soft);font-size:.88rem;font-weight:500;margin:0 0 22px;
+  }
+  .spots::before,.spots::after{content:"";height:1px;width:28px;background:linear-gradient(90deg,transparent,var(--line))}
+  .spots::after{background:linear-gradient(90deg,var(--line),transparent)}
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;font-size:1rem}
+  .checks li svg{flex:none;margin-top:3px}
+  .checks li span{color:var(--text)}
+  .checks li small{display:block;color:var(--muted);font-size:.88rem;line-height:1.5}
+
+  /* Steps */
+  .steps{display:grid;gap:14px;counter-reset:step}
+  .step{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:22px 20px;position:relative;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step);
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:50%;
+    background:rgba(240,181,82,.12);border:1px solid var(--line);
+    color:var(--gold);font-weight:700;font-size:.9rem;margin-bottom:14px;
+  }
+  .step h3{margin:0 0 6px;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* Pay */
+  .pay{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:26px 22px;max-width:720px;margin:0 auto;
+  }
+  .pay p{margin:0 0 16px;color:var(--muted)}
+  .pay p strong{color:var(--text);font-weight:600}
+  .pay-table{width:100%;border-collapse:collapse;margin:0 0 6px}
+  .pay-table th,.pay-table td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:.95rem;vertical-align:top}
+  .pay-table th{color:var(--muted);font-weight:500;width:42%;padding-right:12px}
+  .pay-table td{color:var(--text);font-weight:600;word-break:break-word}
+  .pay-table tr:last-child th,.pay-table tr:last-child td{border-bottom:0}
+  .pay-placeholder{
+    border:1px dashed var(--line);border-radius:14px;padding:18px;
+    background:rgba(240,181,82,.04);color:var(--muted);font-size:.94rem;
+  }
+  .pay-placeholder b{color:var(--gold-soft);font-weight:600}
+  .pay-more{margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+  /* FAQ */
+  .faq{max-width:720px;margin:0 auto;display:grid;gap:10px}
+  details{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+    padding:0 20px;
+  }
+  details[open]{border-color:var(--line)}
+  summary{
+    list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:18px 0;font-weight:600;font-size:.98rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:1.35rem;font-weight:400;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+
+  /* Final CTA */
+  .final{
+    text-align:center;border-radius:26px;padding:40px 22px;
+    background:
+      radial-gradient(420px 200px at 50% 0%, rgba(240,181,82,.16), transparent 70%),
+      linear-gradient(180deg,var(--card),var(--bg-2));
+    border:1px solid var(--line);
+  }
+  .final h2{margin-bottom:8px}
+  .final p{color:var(--muted);max-width:460px;margin:0 auto}
+  .final .cta-row{margin-top:24px}
+  .final .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:22px;font-size:.92rem;color:var(--muted)}
+  .final .links a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(240,181,82,.3);padding-bottom:1px}
+  .final .links a:hover{border-color:var(--gold)}
+
+  /* Footer */
+  .site-footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem}
+  .site-footer .brand{display:inline-block;font-size:1rem;margin-bottom:8px}
+  .site-footer p{margin:4px 0}
+  .site-footer a{color:var(--muted);text-decoration:none}
+  .site-footer a:hover{color:var(--gold-soft)}
+
+  /* Desktop */
+  @media (min-width:760px){
+    .hero{padding:72px 0 56px}
+    .cta-row{flex-direction:row;justify-content:center}
+    .offer{padding:38px 44px 34px}
+    .steps{grid-template-columns:repeat(3,1fr);gap:16px}
+    .pay{padding:34px 36px}
+    .final{padding:56px 40px}
+    section{padding:48px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="DionStudios home">Dion<span>Studios</span></a>
+    <a class="header-link" href="https://www.dionstudios.org" target="_blank" rel="noopener">dionstudios.org</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">New Year business page · N$1,000 flat</p>
+      <h1 id="hero-title">Custom websites designed to help you <em>scale.</em></h1>
+      <p class="lead">A New Year business page for small businesses in Swakopmund, Walvis Bay and across Namibia. One clean page that shows what you do and makes it easy for customers to contact you. <strong>N$1,000 flat.</strong></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" data-claim href="mailto:info@dionstudios.org?subject=New%20Year%20business%20page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.6 2.8 11c0 2.5 1.3 4.7 3.4 6.2L5.5 21l3.9-2c.8.2 1.7.3 2.6.3 5.1 0 9.2-3.6 9.2-8.3S17.1 3 12 3Z" fill="currentColor"/></svg>
+          Claim a spot
+        </a>
+        <a class="btn btn-ghost" href="mailto:info@dionstudios.org?subject=New%20Year%20business%20page">Or send an email</a>
+      </div>
+      <p class="under-cta"><b>Only a few spots before 1 January.</b></p>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer" aria-labelledby="offer-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The offer</p>
+        <h2 id="offer-title">The New Year business page</h2>
+        <p class="section-sub">Everything a small business needs to look good on a phone and get messages from customers.</p>
+      </div>
+
+      <div class="offer">
+        <div class="price-row">
+          <span class="price">N$1,000</span>
+          <span class="price-note">flat, once-off</span>
+        </div>
+        <p class="spots">Only a few spots before 1 January</p>
+
+        <ul class="checks">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(240,181,82,.14)"/><path d="m7.5 12.2 3 3 6-6.4" stroke="#f0b552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>One clean page for your business<small>Home, services and contact on one page, so customers see everything in one place.</small></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(240,181,82,.14)"/><path d="m7.5 12.2 3 3 6-6.4" stroke="#f0b552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Made for phones<small>Fast and mobile-friendly. Most of your customers will open it on a phone.</small></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(240,181,82,.14)"/><path d="m7.5 12.2 3 3 6-6.4" stroke="#f0b552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>A WhatsApp button<small>Customers tap once and their message to you opens straight away.</small></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(240,181,82,.14)"/><path d="m7.5 12.2 3 3 6-6.4" stroke="#f0b552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Set up to be found on Google<small>Your business name, services and town go on the page, with the basic setup to help people find you.</small></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(240,181,82,.14)"/><path d="m7.5 12.2 3 3 6-6.4" stroke="#f0b552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Live fast, before the new year</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(240,181,82,.14)"/><path d="m7.5 12.2 3 3 6-6.4" stroke="#f0b552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>N$1,000 flat, paid by EFT<small>One price for the page. No hidden extras.</small></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Simple, from hello to live</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Claim your spot</h3>
+          <p>Tap the button and send a message on WhatsApp or by email. Tell us your business name and what you do.</p>
+        </div>
+        <div class="step">
+          <h3>Send your details</h3>
+          <p>Your logo and photos if you have them, your services, your contact number and your town.</p>
+        </div>
+        <div class="step">
+          <h3>We put it live</h3>
+          <p>DionStudios builds your page, adds your WhatsApp button and puts it live on the web.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO PAY -->
+  <section id="pay" aria-labelledby="pay-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How to pay</p>
+        <h2 id="pay-title">N$1,000 by EFT</h2>
+      </div>
+      <div class="pay">
+        <p><strong>Payment is by EFT bank transfer.</strong> Pay once and your spot is confirmed. Add your business name as the payment reference so we can match it.</p>
+        <div id="pay-details">
+          <div class="pay-placeholder">
+            <b>Bank details:</b> ask us on WhatsApp or by email and we will send them to you.
+          </div>
+        </div>
+        <p class="pay-more">Prefer another way to pay? Tell us when you message. We can look at a payment link or PayToday at that time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Good to know</p>
+        <h2 id="faq-title">Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What exactly do I get?</summary>
+          <p>One page for your business with your home, services and contact details. It works on phones, it has a WhatsApp button so customers can message you, and it is set up to be found on Google.</p>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <p>N$1,000 flat for the page, paid by EFT. One price, stated up front.</p>
+        </details>
+        <details>
+          <summary>What do you need from me?</summary>
+          <p>Your business name, what you do, your services, your contact number and your town. A logo and photos help if you have them. If you do not have photos, we can still build your page.</p>
+        </details>
+        <details>
+          <summary>Where are you based?</summary>
+          <p>DionStudios is a web studio in Swakopmund. We work with small businesses in Swakopmund, Walvis Bay and across Namibia.</p>
+        </details>
+        <details>
+          <summary>Can I get it before the new year?</summary>
+          <p>That is the aim for every spot claimed before 1 January. The earlier you send your details, the sooner we can start.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="claim" aria-labelledby="claim-title">
+    <div class="wrap">
+      <div class="final">
+        <p class="kicker">Sites you can trust</p>
+        <h2 id="claim-title">Start the new year with a page that works</h2>
+        <p>N$1,000 flat. Only a few spots before 1 January. Tap below to claim yours.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-claim href="mailto:info@dionstudios.org?subject=New%20Year%20business%20page">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.6 2.8 11c0 2.5 1.3 4.7 3.4 6.2L5.5 21l3.9-2c.8.2 1.7.3 2.6.3 5.1 0 9.2-3.6 9.2-8.3S17.1 3 12 3Z" fill="currentColor"/></svg>
+            Claim a spot
+          </a>
+        </div>
+        <div class="links">
+          <a href="mailto:info@dionstudios.org">info@dionstudios.org</a>
+          <a href="https://www.instagram.com/dion_.studios/" target="_blank" rel="noopener">Instagram @dion_.studios</a>
+          <a href="https://www.dionstudios.org" target="_blank" rel="noopener">www.dionstudios.org</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="#top">Dion<span>Studios</span></a>
+    <p>Custom websites designed to help you scale.</p>
+    <p>Swakopmund, Namibia · <a href="mailto:info@dionstudios.org">info@dionstudios.org</a></p>
+    <p>© <span id="year">2026</span> DionStudios</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var cfg = (typeof CONFIG === "object" && CONFIG) ? CONFIG : {};
+  var email = "info@dionstudios.org";
+  var claimMessage = "Hi DionStudios, I want to claim a New Year business page (N$1,000). My business name is: ";
+  var claimSubject = "New Year business page - claim a spot";
+
+  /* WhatsApp link. Empty number = fall back to email. */
+  var digits = String(cfg.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+  if (digits.charAt(0) === "0") digits = "264" + digits.slice(1); // local 0xx -> +264xx
+  var waHref = digits ? "https://wa.me/" + digits + "?text=" + encodeURIComponent(claimMessage) : "";
+  var mailHref = "mailto:" + email + "?subject=" + encodeURIComponent(claimSubject) + "&body=" + encodeURIComponent(claimMessage);
+
+  var buttons = document.querySelectorAll("[data-claim]");
+  for (var i = 0; i < buttons.length; i++) {
+    if (waHref) {
+      buttons[i].setAttribute("href", waHref);
+      buttons[i].setAttribute("target", "_blank");
+      buttons[i].setAttribute("rel", "noopener");
+      buttons[i].setAttribute("aria-label", "Claim a spot on WhatsApp");
+    } else {
+      buttons[i].setAttribute("href", mailHref);
+      buttons[i].setAttribute("aria-label", "Claim a spot by email");
+    }
+  }
+
+  /* Bank details. All four filled = show them. Otherwise show the note. */
+  var b = cfg.BANK || {};
+  var rows = [
+    ["Bank", b.BANK_NAME],
+    ["Account name", b.ACCOUNT_NAME],
+    ["Account number", b.ACCOUNT_NUMBER],
+    ["Branch", b.BRANCH]
+  ];
+  var complete = rows.every(function (r) { return String(r[1] || "").trim() !== ""; });
+  var box = document.getElementById("pay-details");
+  if (complete && box) {
+    var table = document.createElement("table");
+    table.className = "pay-table";
+    var tbody = document.createElement("tbody");
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = r[0];
+      var td = document.createElement("td");
+      td.textContent = String(r[1]).trim();
+      tr.appendChild(th);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    box.textContent = "";
+    box.appendChild(table);
+  }
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

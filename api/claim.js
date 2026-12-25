@@ -1,14 +1,17 @@
 "use strict";
 
 /*
-  Claim a spot form endpoint.
-  Sends the visitor's details to DionStudios by email with Resend.
-  Needs the project environment variable RESEND_API_KEY.
+  Claim a spot form endpoint for offer.dionstudios.org.
+  Forwards the claim to the studio site endpoint, which sends the email
+  with its own Resend setup. No API key is needed in this project.
 */
 
-const TO = "dionstudios01@gmail.com";
-const FROM = "DionStudios <info@dionstudios.org>";
-const FALLBACK = "Sorry, the message did not send. Please try again, or email info@dionstudios.org.";
+const STUDIO_ENDPOINT = "https://www.dionstudios.org/api/offer-claim";
+const ORIGIN = "https://offer.dionstudios.org";
+
+const MSG_GENERIC = "Sorry, the message did not send. Please try again, or email info@dionstudios.org.";
+const MSG_ORIGIN = "Sorry, the form could not be verified. Please refresh the page and try again, or email info@dionstudios.org.";
+const MSG_RATE = "Too many claims were sent just now. Please wait a minute and try again, or email info@dionstudios.org.";
 
 function clean(value, max) {
   return String(value == null ? "" : value)
@@ -36,13 +39,13 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  const name = clean(body.name, 120);
-  const email = clean(body.email, 254);
-  const company = clean(body.company, 160);
-  const message = clean(body.message, 4000);
+  const name = clean(body.name, 80);
+  const email = clean(body.email, 160);
+  const company = clean(body.company, 120);
+  const want = clean(body.message, 2000);
   const consent = body.consent === true || body.consent === "true" || body.consent === "on";
 
-  if (!name || !email || !message) {
+  if (!name || !email || !want) {
     return res.status(400).json({ ok: false, error: "Please fill in your name, email and what you want." });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -52,48 +55,67 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: "Please tick the box to allow a reply by email." });
   }
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    return res.status(500).json({
-      ok: false,
-      error: "The email service is not set up yet. Please email info@dionstudios.org for now."
-    });
+  // Length checks so long text gives a clear message here, not a raw error.
+  const raw = {
+    name: String(body.name == null ? "" : body.name).trim(),
+    email: String(body.email == null ? "" : body.email).trim(),
+    company: String(body.company == null ? "" : body.company).trim(),
+    want: String(body.message == null ? "" : body.message).trim()
+  };
+  if (raw.name.length > 80) {
+    return res.status(400).json({ ok: false, error: "Please keep your name to 80 characters or less." });
+  }
+  if (raw.email.length > 160) {
+    return res.status(400).json({ ok: false, error: "Please use an email address with 160 characters or less." });
+  }
+  if (raw.company.length > 120) {
+    return res.status(400).json({ ok: false, error: "Please keep the company name to 120 characters or less." });
+  }
+  if (raw.want.length > 2000) {
+    return res.status(400).json({ ok: false, error: "Please keep what you want to 2000 characters or less." });
   }
 
-  const text = [
-    "New claim from the offer page",
-    "",
-    "Name: " + name,
-    "Email: " + email,
-    "Company: " + (company || "(not given)"),
-    "",
-    "What they want:",
-    message,
-    "",
-    "They agreed that DionStudios may reply by email.",
-    "Sent from the form at offer.dionstudios.org."
-  ].join("\n");
-
+  const controller = new AbortController();
+  const timer = setTimeout(function () { controller.abort(); }, 15000);
+  let r, data;
   try {
-    const r = await fetch("https://api.resend.com/emails", {
+    r = await fetch(STUDIO_ENDPOINT, {
       method: "POST",
       headers: {
-        "Authorization": "Bearer " + key,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Origin": ORIGIN,
+        "Accept": "application/json"
       },
       body: JSON.stringify({
-        from: FROM,
-        to: [TO],
-        reply_to: email,
-        subject: "New claim: New Year business page - " + name,
-        text: text
-      })
+        name: name,
+        email: email,
+        company: company || undefined,
+        want: want,
+        consent: true
+      }),
+      signal: controller.signal
     });
-    if (!r.ok) {
-      return res.status(502).json({ ok: false, error: FALLBACK });
-    }
-    return res.status(200).json({ ok: true });
+    data = await r.json().catch(function () { return null; });
   } catch (e) {
-    return res.status(502).json({ ok: false, error: FALLBACK });
+    clearTimeout(timer);
+    return res.status(502).json({ ok: false, error: MSG_GENERIC });
   }
+  clearTimeout(timer);
+
+  if (r.ok) {
+    if (data && data.ok === true) return res.status(200).json({ ok: true });
+    return res.status(502).json({ ok: false, error: MSG_GENERIC });
+  }
+
+  if (r.status === 400) {
+    const msg = data && typeof data.error === "string" && data.error.trim() ? data.error.trim() : "Please check the form and try again.";
+    return res.status(400).json({ ok: false, error: msg });
+  }
+  if (r.status === 403) {
+    return res.status(403).json({ ok: false, error: MSG_ORIGIN });
+  }
+  if (r.status === 429) {
+    return res.status(429).json({ ok: false, error: MSG_RATE });
+  }
+  return res.status(502).json({ ok: false, error: MSG_GENERIC });
 };

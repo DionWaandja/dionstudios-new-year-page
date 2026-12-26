@@ -18,7 +18,8 @@
     });
   }
 
-  /* Claim form. Sends the details to DionStudios by email. */
+  /* Claim form. Sends the claim straight to the DionStudios studio endpoint,
+     which saves it in the studio dashboard under "Offer claims". */
   var form = document.getElementById("claim-form-el");
   if (form) {
     var statusEl = document.getElementById("cf-status");
@@ -59,7 +60,7 @@
         consent: true,
         website: (form.elements.website && form.elements.website.value) || ""
       };
-      fetch("/api/claim", {
+      fetch("https://www.dionstudios.org/api/offer-claim", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -72,7 +73,7 @@
         if (res.ok) {
           form.reset();
           syncConsent();
-          setStatus("Thank you. Your claim has been sent to DionStudios. You will get a reply by email.", "ok");
+          setStatus("Thank you. Your claim has been received. DionStudios will reply by email.", "ok");
         } else {
           syncConsent();
           setStatus(res.error || "Sorry, the message did not send. Please try again, or email info@dionstudios.org.", "err");

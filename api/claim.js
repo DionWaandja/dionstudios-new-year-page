@@ -2,8 +2,9 @@
 
 /*
   Claim a spot form endpoint for offer.dionstudios.org.
-  Forwards the claim to the studio site endpoint, which sends the email
-  with its own Resend setup. No API key is needed in this project.
+  The page now posts straight to the studio endpoint, which saves the claim
+  in the studio dashboard under "Offer claims". This route stays as a backup
+  and forwards the same fields. No API key or email service is needed.
 */
 
 const STUDIO_ENDPOINT = "https://www.dionstudios.org/api/offer-claim";
@@ -89,8 +90,9 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         name: name,
         email: email,
-        company: company || undefined,
-        want: want,
+        company: company,
+        message: want,
+        website: "",
         consent: true
       }),
       signal: controller.signal

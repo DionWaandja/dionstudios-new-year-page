@@ -62,8 +62,10 @@
   /* Header */
   .site-header{padding:22px 0}
   .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand-wrap{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;min-width:0}
   .brand{text-decoration:none;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap}
   .brand span{color:var(--gold)}
+  .brand-tagline{font-size:.72rem;font-weight:500;letter-spacing:.04em;line-height:1.35;color:var(--muted)}
   .header-link{
     text-decoration:none;color:var(--muted);font-size:.86rem;font-weight:500;
     padding:8px 14px;border:1px solid var(--line-soft);border-radius:999px;
@@ -344,6 +346,7 @@
   /* Footer */
   .site-footer{position:relative;padding:54px 0 46px;text-align:center;color:var(--muted);font-size:.85rem}
   .site-footer .brand{display:inline-block;font-size:1rem;margin-bottom:8px}
+  .site-footer .foot-tagline{color:var(--gold-soft);font-size:.8rem;letter-spacing:.04em;margin:0 0 10px}
   .site-footer p{margin:4px 0}
   .site-footer a{color:var(--muted);text-decoration:none}
   .site-footer a:hover{color:var(--gold-soft)}

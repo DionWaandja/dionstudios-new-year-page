@@ -177,122 +177,56 @@
   });
 })();
 
-/* Gentle snow over the hero. No library. Pauses when hidden or scrolled away.
-   Stops fully when the visitor prefers reduced motion. */
+/* New Year countdown. Counts down to 00:00 on 1 January 2027 in Namibia time
+   (CAT, UTC+2 all year, no daylight saving). No library. */
 (function () {
   "use strict";
-  var canvas = document.getElementById("snow");
-  if (!canvas || !canvas.getContext) return;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduce && reduce.matches) return;
+  var daysEl = document.getElementById("cd-days");
+  var hoursEl = document.getElementById("cd-hours");
+  var minsEl = document.getElementById("cd-minutes");
+  var secsEl = document.getElementById("cd-seconds");
+  var labelEl = document.getElementById("cd-label");
+  var noteEl = document.getElementById("cd-note");
+  if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
-  var ctx = canvas.getContext("2d");
-  var flakes = [];
-  var w = 0, h = 0, dpr = 1;
-  var raf = 0, last = 0, running = false, inView = true;
+  /* 1 January 2027, 00:00 Namibia time (UTC+2) = 31 December 2026, 22:00 UTC. */
+  var TARGET = Date.UTC(2027, 0, 1, 0, 0, 0) - 2 * 60 * 60 * 1000;
+  var timer = 0;
+  var done = false;
 
-  function makeFlake(randomY) {
-    var gold = Math.random() < 0.32;
-    return {
-      x: Math.random() * w,
-      y: randomY ? Math.random() * h : -8,
-      r: 0.8 + Math.random() * 1.8,
-      vy: 0.14 + Math.random() * 0.34,
-      drift: 0.2 + Math.random() * 0.5,
-      phase: Math.random() * Math.PI * 2,
-      sway: 0.6 + Math.random() * 1.1,
-      a: gold ? 0.28 + Math.random() * 0.38 : 0.35 + Math.random() * 0.45,
-      gold: gold
-    };
-  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-  function size() {
-    var rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    w = rect.width; h = rect.height;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = Math.max(18, Math.min(54, Math.round(w / 22)));
-    if (flakes.length > count) flakes.length = count;
-    while (flakes.length < count) flakes.push(makeFlake(true));
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      var x = f.x + Math.sin(f.phase) * f.sway;
-      ctx.beginPath();
-      ctx.arc(x, f.y, f.r, 0, 6.283);
-      ctx.fillStyle = f.gold
-        ? "rgba(240,181,82," + f.a + ")"
-        : "rgba(255,255,255," + f.a + ")";
-      ctx.fill();
+  function render() {
+    var left = TARGET - Date.now();
+    if (left <= 0) {
+      left = 0;
+      if (!done) {
+        done = true;
+        if (labelEl) labelEl.textContent = "Happy New Year from DionStudios";
+        if (noteEl) noteEl.textContent = "The new year is here. Ask us about the next open spot.";
+        if (timer) window.clearInterval(timer);
+      }
     }
+    var total = Math.floor(left / 1000);
+    var days = Math.floor(total / 86400);
+    var hours = Math.floor((total % 86400) / 3600);
+    var mins = Math.floor((total % 3600) / 60);
+    var secs = total % 60;
+    daysEl.textContent = pad(days);
+    hoursEl.textContent = pad(hours);
+    minsEl.textContent = pad(mins);
+    secsEl.textContent = pad(secs);
   }
 
-  function step(now) {
-    if (!running) return;
-    var dt = Math.min(now - last, 50);
-    last = now;
-    var k = dt / 16.67;
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.y += f.vy * k;
-      f.phase += 0.008 * k * f.sway;
-      f.x += f.drift * 0.12 * k;
-      if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
-      if (f.x > w + 8) f.x = -8;
-    }
-    draw();
-    raf = window.requestAnimationFrame(step);
-  }
-
-  function start() {
-    if (running || !inView || document.hidden) return;
-    if (reduce && reduce.matches) return;
-    if (!w || !h) size();
-    if (!w || !h) return;
-    running = true;
-    last = window.performance && performance.now ? performance.now() : Date.now();
-    raf = window.requestAnimationFrame(step);
-  }
-
-  function stop() {
-    running = false;
-    if (raf) window.cancelAnimationFrame(raf);
-    raf = 0;
-  }
-
-  size();
-  draw();
-  start();
-
-  var resizeTimer = 0;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      size();
-      if (!running) draw();
-    }, 150);
-  });
+  render();
+  if (!done) timer = window.setInterval(render, 1000);
 
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stop(); else start();
+    if (document.hidden) {
+      if (timer) { window.clearInterval(timer); timer = 0; }
+    } else if (!done && !timer) {
+      render();
+      timer = window.setInterval(render, 1000);
+    }
   });
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      inView = entries[0].isIntersecting;
-      if (inView) start(); else stop();
-    }, { threshold: 0.02 }).observe(canvas);
-  }
-
-  if (reduce && reduce.addEventListener) {
-    reduce.addEventListener("change", function (e) {
-      if (e.matches) { stop(); ctx.clearRect(0, 0, w, h); } else { start(); }
-    });
-  }
 })();
